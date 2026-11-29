@@ -7,7 +7,6 @@ A music player where listeners search songs, build playlists and get **mood-base
 ## Screenshots
 
 | Landing | Home | Database Schema |
-| --- | --- | --- | --- |
 | `![Landing](docs/screenshots/landing.png)` | `![Home](docs/screenshots/home.png)` | `![Database Schema](docs/screenshots/DatabaseSchema.png)` |
 
 ## Features
