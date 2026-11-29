@@ -1,6 +1,7 @@
 # MusicBox API reference
 
 Base URL (development): `http://localhost:5000/api`
+https://musicbox-1-0kl4.onrender.com/api
 
 Protected routes need the header `Authorization: Bearer <accessToken>`.
 Errors always look like `{ "success": false, "message": "...", "errors": { "field": "message" } }` (`errors` only for validation failures).
