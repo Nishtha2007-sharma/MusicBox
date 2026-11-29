@@ -9,7 +9,7 @@ import RoleSwitch from '../components/RoleSwitch.jsx';
 export default function Register() {
   const { user, loading, register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', adminCode: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: ''});
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [role, setRole] = useState('listener');
@@ -25,7 +25,7 @@ export default function Register() {
     if (form.password !== form.confirm) return setError({ message: 'The two passwords don’t match.' });
     setBusy(true);
     try {
-      await register(form.name, form.email, form.password, role, form.adminCode);
+      await register(form.name, form.email, form.password, role);
       navigate('/home', { replace: true });
     } catch (err) {
       setError(err);
@@ -61,13 +61,6 @@ export default function Register() {
             <label htmlFor="confirm">Confirm password</label>
             <input id="confirm" name="confirm" type="password" className="input" autoComplete="new-password" value={form.confirm} onChange={onChange} required />
           </div>
-          {role === 'admin' && (
-            <div className="field">
-              <label htmlFor="adminCode">Admin access code</label>
-              <input id="adminCode" name="adminCode" type="password" className="input" value={form.adminCode} onChange={onChange} required />
-              <span className="hint">Ask the project owner for this code.</span>
-            </div>
-          )}
           <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
         </form>
         <p className="auth-switch">Already registered? <Link to="/login">Log in</Link></p>

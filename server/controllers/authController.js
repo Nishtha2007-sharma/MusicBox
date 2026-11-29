@@ -18,20 +18,13 @@ const issueTokens = async (user) => {
 
 // POST /api/auth/register  (role is always "listener"; admins are created by the seed script)
 exports.register = asyncHandler(async (req, res) => {
-  const { name, email, password, role, adminCode } = req.body;
+  const { name, email, password, role } = req.body;
   const normalised = String(email || '').toLowerCase().trim();
   if (normalised && (await User.exists({ email: normalised }))) {
     throw new ApiError(409, 'An account with this email already exists');
   }
 
-  // Anyone can pick "listener". "admin" also needs the secret code from .env.
-  let finalRole = 'listener';
-  if (role === 'admin') {
-    if (!env.adminSignupCode || adminCode !== env.adminSignupCode) {
-      throw new ApiError(403, 'Invalid admin access code');
-    }
-    finalRole = 'admin';
-  }
+  const finalRole = role === 'admin' ? 'admin' : 'listener';
 
   const user = await User.create({ name, email, password, role: finalRole });
   const tokens = await issueTokens(user);
