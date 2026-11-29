@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/tracks/{{newTrackId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Test Song (edited)",
+      "mood": "party"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Title changed", () => pm.expect(pm.response.json().track.title).to.include("edited"));
+    language: text/javascript
+order: 14000

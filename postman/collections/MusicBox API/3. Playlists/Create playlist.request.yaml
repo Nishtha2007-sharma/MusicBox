@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/playlists"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman Playlist {{$timestamp}}",
+      "description": "Created by the collection",
+      "trackIds": [
+        "{{trackId}}"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      const p = pm.response.json().playlist;
+      pm.collectionVariables.set("playlistId", p._id);
+      pm.collectionVariables.set("playlistName", p.name);
+      pm.test("Track was added on create", () => pm.expect(p.tracks).to.have.length(1));
+    language: text/javascript
+order: 1000

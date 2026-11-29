@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/playlists/{{playlistId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Tracks are full objects", () => pm.expect(pm.response.json().playlist.tracks[0]).to.have.property("title"));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/tracks?mood=calm&genre=ambient"
+method: GET
+queryParams:
+  mood: calm
+  genre: ambient
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("All results are calm", () => pm.response.json().tracks.forEach(t => pm.expect(t.mood).to.eql("calm")));
+    language: text/javascript
+order: 3000

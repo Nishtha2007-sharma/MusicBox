@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/tracks/moods"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Six moods returned", () => pm.expect(pm.response.json().moods).to.have.length(6));
+    language: text/javascript
+order: 6000

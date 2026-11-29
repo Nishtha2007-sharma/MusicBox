@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/refresh"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "{{refreshToken}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      const old = pm.collectionVariables.get("refreshToken");
+      pm.test("A new refresh token is issued", () => pm.expect(j.refreshToken).to.not.eql(old));
+      pm.collectionVariables.set("previousRefreshToken", old);
+      pm.collectionVariables.set("accessToken", j.accessToken);
+      pm.collectionVariables.set("refreshToken", j.refreshToken);
+    language: text/javascript
+order: 11000

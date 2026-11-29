@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/playlists"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Contains the new playlist", () => pm.expect(pm.response.json().playlists.some(p => p._id === pm.collectionVariables.get("playlistId"))).to.be.true);
+    language: text/javascript
+order: 4000

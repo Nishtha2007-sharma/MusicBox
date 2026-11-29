@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/stats"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Has counts", () => pm.expect(pm.response.json().stats).to.include.keys("users","tracks","playlists","plays","playsThisWeek"));
+    language: text/javascript
+order: 1000

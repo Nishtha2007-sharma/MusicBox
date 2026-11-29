@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/tracks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Test Song",
+      "artist": "Newman",
+      "genre": "pop",
+      "mood": "happy",
+      "audioUrl": "https://example.com/test.mp3"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("newTrackId", pm.response.json().track._id);
+    language: text/javascript
+order: 12000

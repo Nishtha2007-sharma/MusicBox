@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/history"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "trackId": "{{trackId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Recorded or de-duplicated", () => pm.expect([200, 201]).to.include(pm.response.code));
+    language: text/javascript
+order: 5000

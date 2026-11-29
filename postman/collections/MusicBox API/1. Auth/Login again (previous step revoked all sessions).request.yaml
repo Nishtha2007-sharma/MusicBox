@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{listenerEmail}}",
+      "password": "Listener@123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.collectionVariables.set("accessToken", j.accessToken);
+      pm.collectionVariables.set("refreshToken", j.refreshToken);
+      pm.test("Response has access and refresh tokens", () => { pm.expect(j.accessToken).to.be.a("string"); pm.expect(j.refreshToken).to.be.a("string"); });
+      pm.test("Password is never returned", () => pm.expect(j.user).to.not.have.property("password"));
+    language: text/javascript
+order: 13000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/tracks/mood/calm"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Named as a mix", () => pm.expect(pm.response.json().name).to.eql("Calm mix"));
+    language: text/javascript
+order: 7000

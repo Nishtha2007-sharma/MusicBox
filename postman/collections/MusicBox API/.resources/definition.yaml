@@ -1,0 +1,15 @@
+$kind: collection
+description: All MusicBox endpoints with tests. Run the "Collection Runner" in order after `npm run seed`. Folders 1 to 6 depend on each other (tokens and ids are saved as collection variables).
+variables:
+  baseUrl: http://localhost:5000/api
+  listenerEmail: listener@musicbox.dev
+  adminEmail: admin@musicbox.dev
+  badToken: not.a.real.token
+  accessToken: ""
+  refreshToken: ""
+  previousRefreshToken: ""
+  adminToken: ""
+  trackId: ""
+  newTrackId: ""
+  playlistId: ""
+  playlistName: ""
