@@ -1,0 +1,56 @@
+/* Design tokens. The whole interface is tinted by --accent, which follows the selected or playing mood. */
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #62c3b1;
+}
+
+:root {
+  /* one colour per mood */
+  --mood-calm: #62c3b1;
+  --mood-happy: #f2c14e;
+  --mood-energetic: #ff7a4d;
+  --mood-focus: #7fa8ff;
+  --mood-melancholy: #b79cf5;
+  --mood-party: #ff5fa2;
+  --accent: var(--mood-calm);
+
+  /* surfaces are a plum-ink base with the accent mixed in, so the room changes colour with the music */
+  --base: #15111a;
+  --bg: color-mix(in srgb, var(--accent) 9%, var(--base));
+  --surface-1: color-mix(in srgb, var(--accent) 12%, #1d1823);
+  --surface-2: color-mix(in srgb, var(--accent) 17%, #262030);
+  --surface-3: color-mix(in srgb, var(--accent) 24%, #30293a);
+
+  --text: #f3eee8;
+  --text-dim: #b4abb8;
+  --text-faint: #7d7482;
+  --on-accent: #17121c;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --danger: #ff7b7b;
+
+  /* radius scale: small rows, regular controls, large tiles, pills */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 28px;
+  --pill: 999px;
+
+  /* spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 48px;
+  --s6: 96px;
+
+  --font: 'Bricolage Grotesque', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --player-h: 88px;
+
+  color-scheme: dark;
+  transition: --accent 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}
