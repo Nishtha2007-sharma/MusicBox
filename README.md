@@ -6,8 +6,6 @@ A music player where listeners search songs, build playlists and get **mood-base
 
 ## Screenshots
 
-Add your own screenshots here before submitting (put the images in `docs/screenshots/`):
-
 | Landing | Home | Player | Admin |
 | --- | --- | --- | --- |
 | `![Landing](docs/screenshots/landing.png)` | `![Home](docs/screenshots/home.png)` | `![Player](docs/screenshots/player.png)` | `![Admin](docs/screenshots/admin.png)` |
@@ -103,8 +101,8 @@ Public sign-up always creates a **listener**. The only way to get an admin is th
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_API_URL` | API base URL when deployed, for example `https://your-api.onrender.com/api`. Leave empty in development |
-| `VITE_REPO_URL` | Your GitHub repo URL, used by the "Build notes" links on the landing page |
+| `VITE_API_URL` | https://musicbox-1-0kl4.onrender.com/api |
+| `VITE_REPO_URL` | https://github.com/Nishtha2007-sharma/MusicBox |
 
 ## API documentation
 
@@ -140,7 +138,7 @@ See [`docs/ER-diagram.md`](docs/ER-diagram.md): four collections (User, Track, P
 
 1. **Database:** create a free MongoDB Atlas cluster, allow network access, copy the connection string.
 2. **Backend (Render, Railway or similar):** root directory `server`, build command `npm install`, start command `npm start`. Set every variable from the table above, with `NODE_ENV=production` and `CLIENT_URL` set to your frontend URL. Run `npm run seed` once (from the host's shell, or locally with the Atlas `MONGO_URI`).
-3. **Frontend (Vercel or Netlify):** root directory `client`, build command `npm run build`, output `dist`. Set `VITE_API_URL` to `https://<your-api>/api`. `vercel.json` and `public/_redirects` already handle client-side routing.
+3. **Frontend (Vercel or Netlify):** root directory `client`, build command `npm run build`, output `dist`. Set `VITE_API_URL` to `https://musicbox-1-0kl4.onrender.com/api`. `vercel.json` and `public/_redirects` already handle client-side routing.
 4. Open the deployed site, log in with the demo listener, and play a track.
 
 ## Security notes and limitations
